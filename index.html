@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer HQ — Notion Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: #E8E6E1;
+    --text-primary: #1A1916;
+    --text-secondary: #6B6860;
+    --text-muted: #9B9890;
+    --accent: #E8622A;
+    --accent-soft: #FDF0EA;
+    --accent2: #3B82C4;
+    --accent2-soft: #EBF3FC;
+    --green: #2D9B6F;
+    --green-soft: #E8F7F1;
+    --yellow: #C9820A;
+    --yellow-soft: #FEF5E4;
+    --red: #D04343;
+    --red-soft: #FDEAEA;
+    --purple: #7C5CBF;
+    --purple-soft: #F1EDF9;
+    --notion-gray: #F1F1EF;
+    --font: 'Sora', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  html { font-size: 15px; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: #EFEDE9;
+    border-right: 1px solid var(--border);
+    padding: 16px 8px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-workspace {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px; margin-bottom: 12px;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .workspace-icon {
+    width: 26px; height: 26px; border-radius: 5px;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: white; font-weight: 700;
+  }
+  .workspace-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .sidebar-divider { height: 1px; background: var(--border); margin: 8px 4px; }
+  .sidebar-label {
+    font-size: 11px; font-weight: 600; color: var(--text-muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 10px; margin-top: 8px;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 10px; border-radius: var(--radius);
+    font-size: 13px; color: var(--text-secondary);
+    cursor: pointer; transition: background 0.12s;
+    text-decoration: none;
+  }
+  .sidebar-item:hover { background: rgba(0,0,0,0.05); color: var(--text-primary); }
+  .sidebar-item.active { background: rgba(0,0,0,0.07); color: var(--text-primary); font-weight: 500; }
+  .sidebar-item .icon { font-size: 15px; width: 20px; text-align: center; }
+
+  /* ── MAIN ── */
+  .main { flex: 1; overflow-x: hidden; }
+
+  /* ── PAGE HERO ── */
+  .page-cover {
+    height: 160px;
+    background: linear-gradient(135deg, #1A1916 0%, #2C2925 40%, #3D2B1A 70%, #E8622A 120%);
+    position: relative; overflow: hidden;
+  }
+  .page-cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .page-header {
+    padding: 0 64px;
+    margin-top: -24px;
+    position: relative; z-index: 1;
+  }
+  .page-emoji { font-size: 52px; line-height: 1; display: block; margin-bottom: 8px; }
+  .page-title {
+    font-size: 36px; font-weight: 700; color: var(--text-primary);
+    letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 14px; color: var(--text-muted); margin-bottom: 32px;
+  }
+
+  /* ── CONTENT ── */
+  .content { padding: 0 64px 80px; max-width: 960px; }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .stat-value { font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--mono); }
+  .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 40px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-icon { font-size: 18px; }
+  .section-title { font-size: 16px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+  .section-count {
+    margin-left: auto; font-size: 11px; font-weight: 600;
+    color: var(--text-muted); background: var(--notion-gray);
+    padding: 2px 8px; border-radius: 20px;
+  }
+
+  /* ── NOTION TABLE ── */
+  .notion-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); font-size: 13px;
+  }
+  .notion-table th {
+    background: var(--notion-gray); font-size: 11px; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 8px 14px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .notion-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text-primary); vertical-align: middle;
+  }
+  .notion-table tr:last-child td { border-bottom: none; }
+  .notion-table tr:hover td { background: #FAFAF8; }
+  .notion-table .add-row {
+    font-size: 12px; color: var(--text-muted);
+    padding: 8px 14px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .notion-table .add-row:hover { background: var(--notion-gray); }
+
+  /* ── TAGS / BADGES ── */
+  .tag {
+    display: inline-flex; align-items: center;
+    font-size: 11px; font-weight: 500;
+    padding: 2px 8px; border-radius: 4px;
+    white-space: nowrap;
+  }
+  .tag-green { background: var(--green-soft); color: var(--green); }
+  .tag-yellow { background: var(--yellow-soft); color: var(--yellow); }
+  .tag-red { background: var(--red-soft); color: var(--red); }
+  .tag-blue { background: var(--accent2-soft); color: var(--accent2); }
+  .tag-purple { background: var(--purple-soft); color: var(--purple); }
+  .tag-gray { background: var(--notion-gray); color: var(--text-secondary); }
+  .tag-orange { background: var(--accent-soft); color: var(--accent); }
+
+  /* ── CHECKLIST ── */
+  .checklist { display: flex; flex-direction: column; gap: 2px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 14px; border-radius: var(--radius);
+    font-size: 13px; color: var(--text-primary);
+    background: var(--surface); border: 1px solid var(--border);
+    transition: background 0.12s;
+  }
+  .check-item:hover { background: #FAFAF8; }
+  .check-item + .check-item { margin-top: 2px; }
+  .check-box {
+    width: 16px; height: 16px; min-width: 16px;
+    border: 1.5px solid #C4C2BC; border-radius: 3px;
+    margin-top: 1px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.12s;
+  }
+  .check-box.checked { background: var(--accent); border-color: var(--accent); }
+  .check-box.checked::after { content: '✓'; font-size: 10px; color: white; font-weight: 700; }
+  .check-text { flex: 1; line-height: 1.5; }
+  .check-text.checked-text { text-decoration: line-through; color: var(--text-muted); }
+  .check-cat {
+    font-size: 10px; font-weight: 600; color: var(--text-muted);
+    background: var(--notion-gray); padding: 1px 7px;
+    border-radius: 4px; margin-top: 2px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    display: flex; gap: 12px;
+    padding: 14px 16px; border-radius: var(--radius);
+    margin-bottom: 16px; font-size: 13px; line-height: 1.6;
+  }
+  .callout-orange { background: var(--accent-soft); border: 1px solid rgba(232,98,42,0.2); }
+  .callout-blue { background: var(--accent2-soft); border: 1px solid rgba(59,130,196,0.2); }
+  .callout-green { background: var(--green-soft); border: 1px solid rgba(45,155,111,0.2); }
+  .callout-icon { font-size: 18px; margin-top: 1px; }
+  .callout-text { color: var(--text-secondary); }
+  .callout-text strong { color: var(--text-primary); }
+
+  /* ── PROPERTY ROWS (key-value) ── */
+  .props { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .prop-row { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+  .prop-row:last-child { border-bottom: none; }
+  .prop-key {
+    width: 160px; min-width: 160px; padding: 8px 14px;
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    background: var(--notion-gray); display: flex; align-items: center; gap: 6px;
+  }
+  .prop-val { padding: 8px 14px; font-size: 13px; color: var(--text-primary); flex: 1; }
+  .prop-placeholder { color: var(--text-muted); font-style: italic; }
+
+  /* ── TOGGLE SECTIONS ── */
+  .toggle-section { margin-bottom: 4px; }
+  .toggle-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px; border-radius: var(--radius);
+    cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-primary);
+    user-select: none;
+  }
+  .toggle-header:hover { background: rgba(0,0,0,0.04); }
+  .toggle-arrow { font-size: 10px; color: var(--text-muted); transition: transform 0.2s; }
+  .toggle-arrow.open { transform: rotate(90deg); }
+  .toggle-body { padding: 0 10px 8px 28px; display: none; }
+  .toggle-body.open { display: block; }
+
+  /* ── MONEY ── */
+  .money { font-family: var(--mono); font-size: 13px; }
+  .money-green { color: var(--green); font-weight: 600; }
+  .money-red { color: var(--red); font-weight: 600; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { background: var(--notion-gray); border-radius: 20px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 20px; background: var(--accent); transition: width 0.4s; }
+
+  /* ── AVATAR ── */
+  .avatar {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: white;
+    font-size: 10px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* ── COPY HINT ── */
+  .copy-hint {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--text-muted); background: var(--notion-gray);
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── GRID 2-COL ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* ── NOTION INLINE STYLES ── */
+  .text-mono { font-family: var(--mono); font-size: 12px; background: var(--notion-gray); padding: 1px 6px; border-radius: 3px; color: var(--red); }
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .formula { font-family: var(--mono); font-size: 12px; color: var(--accent2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .section { animation: fadeUp 0.35s ease both; }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <nav class="sidebar">
+    <div class="sidebar-workspace">
+      <div class="workspace-icon">F</div>
+      <span class="workspace-name">Freelancer HQ</span>
+    </div>
+
+    <a class="sidebar-item active" href="#overview"><span class="icon">🏠</span> Dashboard</a>
+    <a class="sidebar-item" href="#crm"><span class="icon">👥</span> Client CRM</a>
+    <a class="sidebar-item" href="#projects"><span class="icon">📁</span> Projects</a>
+    <a class="sidebar-item" href="#finance"><span class="icon">💰</span> Finance Tracker</a>
+    <a class="sidebar-item" href="#rates"><span class="icon">💼</span> Rate Card</a>
+    <a class="sidebar-item" href="#onboarding"><span class="icon">✅</span> Onboarding</a>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Resources</div>
+    <a class="sidebar-item" href="#"><span class="icon">📄</span> Proposal Template</a>
+    <a class="sidebar-item" href="#"><span class="icon">🤝</span> Contract Template</a>
+    <a class="sidebar-item" href="#"><span class="icon">🧾</span> Invoice Template</a>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Settings</div>
+    <a class="sidebar-item" href="#"><span class="icon">⚙️</span> My Profile</a>
+    <a class="sidebar-item" href="#"><span class="icon">🔔</span> Reminders</a>
+  </nav>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="main">
+
+    <div class="page-cover"></div>
+
+    <div class="page-header">
+      <span class="page-emoji">⚡</span>
+      <h1 class="page-title">Freelancer HQ</h1>
+      <p class="page-subtitle">Your complete freelance command center — clients, projects, money, everything.</p>
+    </div>
+
+    <div class="content">
+
+      <div class="copy-hint">
+        💡 <strong>How to use:</strong> Duplicate this page in Notion → replace all placeholder text with your info
+      </div>
+
+      <!-- ═══ STATS ═══ -->
+      <div class="stats-row section">
+        <div class="stat-card">
+          <div class="stat-label">Active Projects</div>
+          <div class="stat-value">0</div>
+          <div class="stat-sub">Update as you go</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Clients</div>
+          <div class="stat-value">0</div>
+          <div class="stat-sub">In your CRM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue (Month)</div>
+          <div class="stat-value money">$0</div>
+          <div class="stat-sub">Invoiced this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Outstanding</div>
+          <div class="stat-value money" style="color:var(--yellow)">$0</div>
+          <div class="stat-sub">Awaiting payment</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══════════════════════════════ -->
+      <!-- 1. CLIENT CRM                  -->
+      <!-- ═══════════════════════════════ -->
+      <div class="section" id="crm">
+        <div class="section-header">
+          <span class="section-icon">👥</span>
+          <span class="section-title">Client CRM</span>
+          <span class="section-count">0 clients</span>
+        </div>
+
+        <div class="callout callout-blue">
+          <span class="callout-icon">💡</span>
+          <span class="callout-text"><strong>How to use:</strong> Add a row for every client. Track status, value, and contact details in one place. Filter by Status to see who needs follow-up.</span>
+        </div>
+
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>Client Name</th>
+              <th>Company</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Source</th>
+              <th>Total Value</th>
+              <th>Last Contact</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>[Client Name]</strong></td>
+              <td>[Company]</td>
+              <td><span class="text-mono">[email@co.com]</span></td>
+              <td><span class="tag tag-green">Active ✦</span></td>
+              <td><span class="tag tag-gray">Referral</span></td>
+              <td><span class="money money-green">$0</span></td>
+              <td>[Date]</td>
+              <td>[Notes about this client]</td>
+            </tr>
+            <tr>
+              <td><strong>[Client Name]</strong></td>
+              <td>[Company]</td>
+              <td><span class="text-mono">[email@co.com]</span></td>
+              <td><span class="tag tag-yellow">Lead</span></td>
+              <td><span class="tag tag-gray">Cold Outreach</span></td>
+              <td><span class="money">$0</span></td>
+              <td>[Date]</td>
+              <td>[Notes about this client]</td>
+            </tr>
+            <tr>
+              <td><strong>[Client Name]</strong></td>
+              <td>[Company]</td>
+              <td><span class="text-mono">[email@co.com]</span></td>
+              <td><span class="tag tag-purple">Past</span></td>
+              <td><span class="tag tag-gray">LinkedIn</span></td>
+              <td><span class="money money-green">$0</span></td>
+              <td>[Date]</td>
+              <td>[Notes about this client]</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;padding-left:4px;">
+          ＋ <strong>Status options:</strong>
+          <span class="tag tag-yellow" style="margin:0 3px">Lead</span>
+          <span class="tag tag-orange" style="margin:0 3px">Proposal Sent</span>
+          <span class="tag tag-green" style="margin:0 3px">Active</span>
+          <span class="tag tag-blue" style="margin:0 3px">On Hold</span>
+          <span class="tag tag-purple" style="margin:0 3px">Past</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══════════════════════════════ -->
+      <!-- 2. PROJECT MANAGEMENT          -->
+      <!-- ═══════════════════════════════ -->
+      <div class="section" id="projects">
+        <div class="section-header">
+          <span class="section-icon">📁</span>
+          <span class="section-title">Project Management</span>
+          <span class="section-count">0 projects</span>
+        </div>
+
+        <div class="callout callout-orange">
+          <span class="callout-icon">📌</span>
+          <span class="callout-text"><strong>Pro tip:</strong> Create a sub-page for each project row with full brief, files, and feedback threads. Link it in the Project Name column.</span>
+        </div>
+
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Client</th>
+              <th>Status</th>
+              <th>Priority</th>
+              <th>Start</th>
+              <th>Deadline</th>
+              <th>Progress</th>
+              <th>Fee</th>
+              <th>Paid?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>📄 [Project Name]</strong></td>
+              <td>[Client]</td>
+              <td><span class="tag tag-blue">In Progress</span></td>
+              <td><span class="tag tag-red">🔥 High</span></td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:60%"></div></div>
+                  <span style="font-size:11px;color:var(--text-muted);font-family:var(--mono)">60%</span>
+                </div>
+              </td>
+              <td><span class="money">$[0,000]</span></td>
+              <td><span class="tag tag-yellow">Deposit</span></td>
+            </tr>
+            <tr>
+              <td><strong>🎨 [Project Name]</strong></td>
+              <td>[Client]</td>
+              <td><span class="tag tag-yellow">In Review</span></td>
+              <td><span class="tag tag-yellow">⚡ Medium</span></td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:90%"></div></div>
+                  <span style="font-size:11px;color:var(--text-muted);font-family:var(--mono)">90%</span>
+                </div>
+              </td>
+              <td><span class="money">$[0,000]</span></td>
+              <td><span class="tag tag-green">✓ Paid</span></td>
+            </tr>
+            <tr>
+              <td><strong>⚙️ [Project Name]</strong></td>
+              <td>[Client]</td>
+              <td><span class="tag tag-gray">Not Started</span></td>
+              <td><span class="tag tag-gray">— Low</span></td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="progress-wrap" style="flex:1"><div class="progress-fill" style="width:0%"></div></div>
+                  <span style="font-size:11px;color:var(--text-muted);font-family:var(--mono)">0%</span>
+                </div>
+              </td>
+              <td><span class="money">$[0,000]</span></td>
+              <td><span class="tag tag-red">Unpaid</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;padding-left:4px;">
+          ＋ <strong>Status options:</strong>
+          <span class="tag tag-gray" style="margin:0 3px">Not Started</span>
+          <span class="tag tag-blue" style="margin:0 3px">In Progress</span>
+          <span class="tag tag-orange" style="margin:0 3px">Revisions</span>
+          <span class="tag tag-yellow" style="margin:0 3px">In Review</span>
+          <span class="tag tag-green" style="margin:0 3px">Complete</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══════════════════════════════ -->
+      <!-- 3. FINANCE TRACKER             -->
+      <!-- ═══════════════════════════════ -->
+      <div class="section" id="finance">
+        <div class="section-header">
+          <span class="section-icon">💰</span>
+          <span class="section-title">Invoice &amp; Finance Tracker</span>
+          <span class="section-count">0 invoices</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="stat-card" style="border-left:3px solid var(--green)">
+            <div class="stat-label">Collected This Month</div>
+            <div class="stat-value money" style="color:var(--green)">$0</div>
+          </div>
+          <div class="stat-card" style="border-left:3px solid var(--yellow)">
+            <div class="stat-label">Outstanding (Unpaid)</div>
+            <div class="stat-value money" style="color:var(--yellow)">$0</div>
+          </div>
+        </div>
+
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="text-mono">INV-001</span></td>
+              <td>[Client]</td>
+              <td>[Project]</td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td><span class="money money-green">$[amount]</span></td>
+              <td><span class="tag tag-orange">Deposit</span></td>
+              <td><span class="tag tag-green">✓ Paid</span></td>
+              <td>[Notes]</td>
+            </tr>
+            <tr>
+              <td><span class="text-mono">INV-002</span></td>
+              <td>[Client]</td>
+              <td>[Project]</td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td><span class="money" style="color:var(--yellow)">$[amount]</span></td>
+              <td><span class="tag tag-blue">Final</span></td>
+              <td><span class="tag tag-yellow">⏳ Pending</span></td>
+              <td>[Notes]</td>
+            </tr>
+            <tr>
+              <td><span class="text-mono">INV-003</span></td>
+              <td>[Client]</td>
+              <td>[Project]</td>
+              <td>[Date]</td>
+              <td>[Date]</td>
+              <td><span class="money money-red">$[amount]</span></td>
+              <td><span class="tag tag-purple">Milestone</span></td>
+              <td><span class="tag tag-red">⚠ Overdue</span></td>
+              <td>[Sent reminder on...]</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;padding-left:4px;">
+          ＋ <strong>Status options:</strong>
+          <span class="tag tag-gray" style="margin:0 3px">Draft</span>
+          <span class="tag tag-blue" style="margin:0 3px">Sent</span>
+          <span class="tag tag-yellow" style="margin:0 3px">Pending</span>
+          <span class="tag tag-green" style="margin:0 3px">✓ Paid</span>
+          <span class="tag tag-red" style="margin:0 3px">Overdue</span>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="toggle-section">
+            <div class="toggle-header" onclick="this.querySelector('.toggle-arrow').classList.toggle('open'); this.nextElementSibling.classList.toggle('open')">
+              <span class="toggle-arrow">▶</span>
+              <span>📊 Monthly Summary Formula (copy into a Notion formula property)</span>
+            </div>
+            <div class="toggle-body">
+              <div style="background:var(--notion-gray);padding:12px 16px;border-radius:var(--radius);font-family:var(--mono);font-size:12px;color:var(--accent2);margin-top:6px;">
+                sumIf(prop("Amount"), prop("Status"), "Paid")<br>
+                // Use a Rollup to sum invoices linked to each project
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══════════════════════════════ -->
+      <!-- 4. RATE CARD                   -->
+      <!-- ═══════════════════════════════ -->
+      <div class="section" id="rates">
+        <div class="section-header">
+          <span class="section-icon">💼</span>
+          <span class="section-title">Rate Card &amp; Services</span>
+          <span class="section-count">5 services</span>
+        </div>
+
+        <div class="callout callout-green">
+          <span class="callout-icon">🎯</span>
+          <span class="callout-text"><strong>Tip:</strong> Share this page publicly with potential clients using Notion's Share → Publish feature. It becomes your live, always-updated rate card.</span>
+        </div>
+
+        <div class="props" style="margin-bottom:16px;">
+          <div class="prop-row">
+            <div class="prop-key">⚡ Hourly Rate</div>
+            <div class="prop-val"><strong class="money">$[rate]</strong><span style="color:var(--text-muted);font-size:12px;"> / hour</span></div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-key">💳 Payment</div>
+            <div class="prop-val">[Bank Transfer · PayPal · Stripe · Wise]</div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-key">📅 Availability</div>
+            <div class="prop-val"><span class="tag tag-green">Open to new projects</span></div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-key">🌍 Timezone</div>
+            <div class="prop-val">[Your Timezone, e.g. GMT+6]</div>
+          </div>
+          <div class="prop-row">
+            <div class="prop-key">⚠️ Rush Fee</div>
+            <div class="prop-val">+50% for delivery within 48 hours</div>
+          </div>
+        </div>
+
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>What's Included</th>
+              <th>Deliverable</th>
+              <th>Starting Price</th>
+              <th>Turnaround</th>
+              <th>Revisions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>[Service 1]</strong></td>
+              <td>[Short description of what the client gets]</td>
+              <td>[e.g. Figma file + PDF]</td>
+              <td><span class="money money-green">$[price]</span></td>
+              <td><span class="tag tag-gray">[X] days</span></td>
+              <td>2 rounds</td>
+            </tr>
+            <tr>
+              <td><strong>[Service 2]</strong></td>
+              <td>[Short description of what the client gets]</td>
+              <td>[e.g. Live website]</td>
+              <td><span class="money money-green">$[price]</span></td>
+              <td><span class="tag tag-gray">[X] days</span></td>
+              <td>2 rounds</td>
+            </tr>
+            <tr>
+              <td><strong>[Service 3]</strong></td>
+              <td>[Short description of what the client gets]</td>
+              <td>[e.g. Full report]</td>
+              <td><span class="money money-green">$[price]</span></td>
+              <td><span class="tag tag-gray">[X] days</span></td>
+              <td>1 round</td>
+            </tr>
+            <tr>
+              <td><strong>🕐 Consulting Call</strong></td>
+              <td>Strategy session, review, or Q&A</td>
+              <td>Zoom + summary notes</td>
+              <td><span class="money money-green">$[rate]/hr</span></td>
+              <td><span class="tag tag-gray">Flexible</span></td>
+              <td>N/A</td>
+            </tr>
+            <tr>
+              <td><strong>🔥 Rush Delivery</strong></td>
+              <td>Same or next-day turnaround</td>
+              <td>Any of the above</td>
+              <td><span class="money" style="color:var(--red)">+50% surcharge</span></td>
+              <td><span class="tag tag-red">48 hrs</span></td>
+              <td>1 round</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:20px;">
+          <div class="section-header" style="border:none;padding:0;margin-bottom:12px;">
+            <span style="font-size:14px;font-weight:600;">What's Always Included</span>
+          </div>
+          <div class="grid-2">
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px;">✦ INCLUDED IN ALL PROJECTS</div>
+              <div class="checklist">
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box checked"></div><div class="check-text">Progress updates every [X] days</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box checked"></div><div class="check-text">Source files on final payment</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box checked"></div><div class="check-text">3 months post-delivery support</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box checked"></div><div class="check-text">NDA on request</div></div>
+              </div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:8px;">✗ NOT INCLUDED</div>
+              <div class="checklist">
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box" style="border-color:var(--red)"></div><div class="check-text">3rd-party tool subscriptions</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box" style="border-color:var(--red)"></div><div class="check-text">Stock assets (billed at cost)</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box" style="border-color:var(--red)"></div><div class="check-text">Out-of-scope work w/o change order</div></div>
+                <div class="check-item" style="border:none;padding:4px 0;background:transparent;"><div class="check-box" style="border-color:var(--red)"></div><div class="check-text">Unagreed rush requests</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══════════════════════════════ -->
+      <!-- 5. ONBOARDING CHECKLIST        -->
+      <!-- ═══════════════════════════════ -->
+      <div class="section" id="onboarding">
+        <div class="section-header">
+          <span class="section-icon">✅</span>
+          <span class="section-title">Client Onboarding Checklist</span>
+          <span class="section-count">Run for every new project</span>
+        </div>
+
+        <div class="callout callout-orange">
+          <span class="callout-icon">🔁</span>
+          <span class="callout-text"><strong>How to use:</strong> Duplicate this page for each new client. Check items off as you go. Assign a due date to each step using Notion's date property.</span>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;padding:0 0 8px 4px;">📞 PHASE 1 — DISCOVERY</div>
+          <div class="checklist">
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Discovery / kick-off call completed</div>
+                <div class="check-cat">Communication</div>
+              </div>
+              <span class="tag tag-gray" style="margin-left:auto">Day 1</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Client brief & project requirements documented</div>
+                <div class="check-cat">Planning</div>
+              </div>
+              <span class="tag tag-gray" style="margin-left:auto">Day 1</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Proposal sent to client</div>
+                <div class="check-cat">Sales</div>
+              </div>
+              <span class="tag tag-gray" style="margin-left:auto">Day 2</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Proposal approved (written confirmation)</div>
+                <div class="check-cat">Sales</div>
+              </div>
+              <span class="tag tag-orange" style="margin-left:auto">Required</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;padding:0 0 8px 4px;">📝 PHASE 2 — PAPERWORK</div>
+          <div class="checklist">
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Contract sent and signed by both parties</div>
+                <div class="check-cat">Legal</div>
+              </div>
+              <span class="tag tag-red" style="margin-left:auto">🔒 Must-do</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Deposit invoice sent (50% of total)</div>
+                <div class="check-cat">Finance</div>
+              </div>
+              <span class="tag tag-red" style="margin-left:auto">🔒 Must-do</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Deposit payment received & confirmed</div>
+                <div class="check-cat">Finance</div>
+              </div>
+              <span class="tag tag-red" style="margin-left:auto">🔒 Must-do</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">NDA signed (if required)</div>
+                <div class="check-cat">Legal</div>
+              </div>
+              <span class="tag tag-gray" style="margin-left:auto">If needed</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;padding:0 0 8px 4px;">🚀 PHASE 3 — SETUP</div>
+          <div class="checklist">
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Client added to project management tool</div>
+                <div class="check-cat">Admin</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">All brand assets received (logos, fonts, copy, colors)</div>
+                <div class="check-cat">Assets</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Access credentials received (hosting, CMS, etc.)</div>
+                <div class="check-cat">Access</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Communication channel set up (email / Slack / other)</div>
+                <div class="check-cat">Communication</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Project timeline confirmed and shared with client</div>
+                <div class="check-cat">Planning</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Calendar blocked for project work</div>
+                <div class="check-cat">Planning</div>
+              </div>
+              <span class="tag tag-blue" style="margin-left:auto">Setup</span>
+            </div>
+            <div class="check-item">
+              <div class="check-box" onclick="toggleCheck(this)"></div>
+              <div>
+                <div class="check-text">Kickoff welcome email sent to client</div>
+                <div class="check-cat">Communication</div>
+              </div>
+              <span class="tag tag-green" style="margin-left:auto">Final step ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress indicator -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Onboarding Progress</span>
+            <span class="formula" id="progress-label">0 / 15 completed</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- ═══ QUICK LINKS ═══ -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-icon">🔗</span>
+          <span class="section-title">Quick Links & Resources</span>
+        </div>
+        <div class="grid-3">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow=''">
+            <div style="font-size:20px;margin-bottom:6px;">📄</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Proposal Template</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Copy & customize per client</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow=''">
+            <div style="font-size:20px;margin-bottom:6px;">🤝</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Contract Template</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">8-clause standard agreement</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;cursor:pointer;" onmouseover="this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.boxShadow=''">
+            <div style="font-size:20px;margin-bottom:6px;">🧾</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Invoice Template</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Professional invoice format</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ FOOTER ═══ -->
+      <div style="text-align:center;padding:24px 0;border-top:1px solid var(--border);margin-top:16px;">
+        <div style="font-size:12px;color:var(--text-muted);">⚡ <strong>Freelancer HQ</strong> — Duplicate this page in Notion and make it yours. Replace all <span class="text-mono">[brackets]</span> with your real info.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Checkbox toggle
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const textEl = el.parentElement.querySelector('.check-text') || el.closest('.check-item').querySelector('.check-text');
+    if (textEl) textEl.classList.toggle('checked-text');
+    updateProgress();
+  }
+
+  // Progress tracking
+  function updateProgress() {
+    const total = document.querySelectorAll('#onboarding .check-box').length;
+    const done = document.querySelectorAll('#onboarding .check-box.checked').length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = done + ' / ' + total + ' completed';
+  }
+
+  // Toggle sections
+  document.querySelectorAll('.toggle-header').forEach(h => {
+    h.addEventListener('click', () => {
+      h.querySelector('.toggle-arrow').classList.toggle('open');
+      h.nextElementSibling.classList.toggle('open');
+    });
+  });
+
+  // Smooth scroll for sidebar
+  document.querySelectorAll('.sidebar-item[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+      a.classList.add('active');
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  updateProgress();
+</script>
+
+</body>
+</html>
